@@ -1,0 +1,23 @@
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,'Noto Sans Arabic','Noto Sans',sans-serif;background:#0b0e14;color:#e6edf3}
+#bg{position:fixed;inset:0;background:radial-gradient(1200px 600px at 10% 10%, rgba(35,150,255,.08), transparent), radial-gradient(1000px 500px at 90% 10%, rgba(255,100,150,.06), transparent), radial-gradient(800px 300px at 50% 100%, rgba(150,255,180,.08), transparent);pointer-events:none;filter:saturate(1.2)}
+#app{min-height:100%;display:flex;flex-direction:column;gap:16px;padding:16px}
+header,footer{display:flex;align-items:center;justify-content:space-between;max-width:880px;width:100%;margin:auto}
+h1{margin:0;font-size:clamp(20px,4vw,28px)}
+main{flex:1;display:grid;place-items:center}
+.panel{width:min(92vw,720px);background:#0f1422;border:1px solid #1f2636;border-radius:24px;padding:24px;box-shadow:0 12px 40px rgba(0,0,0,.3);display:flex;flex-direction:column;gap:16px}
+.hidden{display:none}
+.hud{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;background:#121826;border:1px solid #1f2636;border-radius:16px;padding:10px 14px;margin-bottom:14px}
+.card{background:#0f1422;border:1px solid #1f2636;border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:16px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+#promptWord{font-weight:900;letter-spacing:.8px;font-size:clamp(28px,8vw,54px);text-shadow:0 4px 18px rgba(0,0,0,.4)}
+#colorBox{width:min(75vw,360px);height:min(45vh,300px);border-radius:22px;border:2px solid #1f2636;box-shadow:0 10px 40px rgba(0,0,0,.35), inset 0 0 40px rgba(255,255,255,.02);transition:transform .12s}
+#colorBox:active{transform:scale(.98)}
+.actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+button{border:0;border-radius:14px;padding:12px 18px;background:#1a2336;color:#e6edf3;font-weight:700;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+button:hover{filter:brightness(1.06)}
+button.primary{background:#2563eb;color:#fff}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.center{justify-content:center}
+.toolbar{display:flex;gap:8px}
+.combo{font-weight:800;background:#152035;border:1px solid #243455;border-radius:12px;padding:8px 12px}
+dialog{border:1px solid #1f2636;background:#0f1422;color:#e6edf3;border-radius:16px;padding:20px;max-width:520px}
+.tips{opacity:.8;font-size:.9rem}

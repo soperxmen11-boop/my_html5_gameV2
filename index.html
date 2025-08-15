@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Color Match — v2</title>
+  <meta name="theme-color" content="#0b0e14">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    if ('serviceWorker' in navigator) {
+      addEventListener('load', () => navigator.serviceWorker.register('service-worker.js'));
+    }
+  </script>
+</head>
+<body>
+  <div id="bg"></div>
+  <div id="app">
+    <header>
+      <h1>Color Match</h1>
+      <div class="toolbar">
+        <button id="btnMute" title="صوت">🔊</button>
+        <button id="btnInstall" hidden>تثبيت</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="menu" class="panel">
+        <h2>ابدأ اللعب</h2>
+        <p>طابق اسم اللون مع اللون الفعلي قبل نهاية الوقت.</p>
+        <div class="row">
+          <label>المدة:</label>
+          <select id="duration">
+            <option value="30">30 ثانية</option>
+            <option value="45">45 ثانية</option>
+            <option value="60" selected>60 ثانية</option>
+          </select>
+        </div>
+        <div class="row">
+          <label>الصعوبة:</label>
+          <select id="difficulty">
+            <option value="easy">سهل</option>
+            <option value="normal" selected>عادي</option>
+            <option value="hard">صعب</option>
+          </select>
+        </div>
+        <button id="btnStart" class="primary">ابدأ</button>
+        <div class="tips">💡 لمسة يسار = غير مطابق • يمين = مطابق • Space = إعادة</div>
+      </section>
+
+      <section id="game" class="hidden">
+        <div class="hud">
+          <div>المستوى: <b id="level">1</b></div>
+          <div>الوقت: <b id="time">0</b>s</div>
+          <div>النقاط: <b id="score">0</b></div>
+          <div>أفضل نتيجة: <b id="best">0</b></div>
+        </div>
+
+        <div class="card">
+          <div id="promptWord">BLUE</div>
+          <div id="colorBox"></div>
+          <div class="actions">
+            <button id="btnNo">غير مطابق</button>
+            <button id="btnYes" class="primary">مطابق</button>
+          </div>
+          <div id="combo" class="combo hidden"></div>
+        </div>
+
+        <div class="row center">
+          <button id="btnPause">إيقاف مؤقت</button>
+          <button id="btnMenu">🏠 قائمة</button>
+        </div>
+      </section>
+
+      <dialog id="gameover">
+        <h3>انتهى الوقت</h3>
+        <p id="summary"></p>
+        <div class="row center">
+          <button id="btnRestart" class="primary">أعد اللعب</button>
+          <button id="btnClose">إغلاق</button>
+        </div>
+      </dialog>
+    </main>
+
+    <footer><small>v2 — أصوات، مستويات، مؤثرات، وPWA</small></footer>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
